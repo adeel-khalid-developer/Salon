@@ -113,38 +113,61 @@
                         contact form with Ajax & PHP in a few minutes. Just copy and paste the files, add a little code
                         and you're done. <a href="https://htmlcodex.com/contact-form">Download Now</a>.</p>
                     <div class="wow fadeIn" data-wow-delay="0.3s">
-                        <form>
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <div class="form-floating">
-                                        <input type="text" class="form-control" id="name" placeholder="Your Name">
-                                        <label for="name">Your Name</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-floating">
-                                        <input type="email" class="form-control" id="email" placeholder="Your Email">
-                                        <label for="email">Your Email</label>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="form-floating">
-                                        <input type="text" class="form-control" id="subject" placeholder="Subject">
-                                        <label for="subject">Subject</label>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="form-floating">
-                                        <textarea class="form-control" placeholder="Leave a message here" id="message"
-                                            style="height: 150px"></textarea>
-                                        <label for="message">Message</label>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <button class="btn btn-primary w-100 py-3 ms-0" type="submit">SEND MESSAGE</button>
-                                </div>
-                            </div>
-                        </form>
+<!-- SIRF IMPORTANT PARTS CHANGE KIYE GAYE HAIN -->
+
+<!-- 🔴 FORM CHANGE -->
+<form id="contact-form">
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="form-floating">
+                <input type="text" class="form-control" name="name" placeholder="Your Name" required>
+                <label>Your Name</label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-floating">
+                <input type="email" class="form-control" name="email" placeholder="Your Email" required>
+                <label>Your Email</label>
+            </div>
+        </div>
+        <div class="col-12">
+            <div class="form-floating">
+                <input type="text" class="form-control" name="subject" placeholder="Subject">
+                <label>Subject</label>
+            </div>
+        </div>
+        <div class="col-12">
+            <div class="form-floating">
+                <textarea class="form-control" name="message" placeholder="Message"
+                    style="height: 150px" required></textarea>
+                <label>Message</label>
+            </div>
+        </div>
+        <div class="col-12">
+            <button class="btn btn-primary w-100 py-3" type="submit">SEND MESSAGE</button>
+        </div>
+    </div>
+</form>
+
+<!-- 🔴 EMAILJS SCRIPT ADD -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+(function(){
+    emailjs.init("5Zzzy-0Bem46Qxs3x");
+})();
+
+document.getElementById("contact-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    emailjs.sendForm("service_j0uojqj", "template_brbbxl5", this)
+    .then(function() {
+        alert("Message Sent Successfully ✅");
+    }, function(error) {
+        alert("Error ❌: " + JSON.stringify(error));
+    });
+});
+</script>
                     </div>
                 </div>
             </div>
