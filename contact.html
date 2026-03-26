@@ -160,9 +160,20 @@
 document.getElementById("contact-form").addEventListener("submit", function(e) {
     e.preventDefault();
 
-    emailjs.sendForm("service_j0uojqj", "template_brbbxl5", this)
+    let form = this;
+
+    emailjs.sendForm("service_j0uojqj", "template_brbbxl5", form)
     .then(function() {
         alert("Message Sent Successfully ✅");
+
+        // ✅ Form clear
+        form.reset();
+
+        // ✅ Page refresh after 1 second
+        setTimeout(function(){
+            location.reload();
+        }, 1000);
+
     }, function(error) {
         alert("Error ❌: " + JSON.stringify(error));
     });
